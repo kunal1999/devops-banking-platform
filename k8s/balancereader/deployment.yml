@@ -40,6 +40,8 @@ spec:
             configMapKeyRef:
               name: balancereader-config
               key: ENABLE_TRACING
+        - name: ENABLE_METRICS
+          value: "false"
         - name: SPRING_DATASOURCE_URL
           valueFrom:
             configMapKeyRef:
@@ -65,21 +67,21 @@ spec:
 
         readinessProbe:
           httpGet:
-            path: /actuator/health
+            path: /ready
             port: 8080
           initialDelaySeconds: 10
           periodSeconds: 5
 
         startupProbe:
           httpGet:
-            path: /actuator/health
+            path: /ready
             port: 8080
           failureThreshold: 30
           periodSeconds: 5
 
         livenessProbe:
           httpGet:
-            path: /actuator/health
+            path: /healthy
             port: 8080
           initialDelaySeconds: 20
           periodSeconds: 10

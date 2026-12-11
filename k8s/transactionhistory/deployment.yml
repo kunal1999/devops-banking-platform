@@ -65,21 +65,21 @@ spec:
 
         readinessProbe:
           httpGet:
-            path: /actuator/health
+            path: /ready
             port: 8080
           initialDelaySeconds: 10
           periodSeconds: 5
 
         startupProbe:
           httpGet:
-            path: /actuator/health
+            path: /ready
             port: 8080
-          failureThreshold: 30
+          failureThreshold: 60
           periodSeconds: 5
 
         livenessProbe:
           httpGet:
-            path: /actuator/health
+            path: /healthy
             port: 8080
           initialDelaySeconds: 20
           periodSeconds: 10
@@ -90,7 +90,7 @@ spec:
             cpu: 100m
             memory: 256Mi
           limits:
-            cpu: 500m
+            cpu: 1000m
             memory: 1Gi
 
       volumes:
